@@ -1,70 +1,261 @@
-# Getting Started with Create React App
+# File Management System with Hostinger FTP Integration
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive file management application with React frontend and Node.js backend, integrated with Hostinger File Manager (FTP) for data storage.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### Admin Features
+- Create and manage users
+- View all user files and folders
+- Delete files from the system
+- Access FTP file management
+- User role management
 
-### `npm start`
+### User Features
+- Upload files to personal storage
+- View personal files and folders
+- Create folders for organization
+- Cannot delete files (admin-only feature)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Frontend
+- React 19.2.0
+- React Router DOM
+- Tailwind CSS
+- Axios for API calls
+- React Dropzone for file uploads
+- Lucide React for icons
+- React Toastify for notifications
 
-### `npm test`
+### Backend
+- Node.js with Express
+- MySQL database
+- JWT authentication
+- FTP integration for Hostinger
+- Multer for file uploads
+- Bcrypt for password hashing
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Prerequisites
 
-### `npm run build`
+Before running this application, you need:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Node.js** (v14 or higher)
+2. **MySQL** database
+3. **Hostinger FTP** account details
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Required Configuration
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+You need to provide the following information:
 
-### `npm run eject`
+### Database Configuration
+- `DB_HOST`: Your MySQL host (e.g., localhost)
+- `DB_USER`: Your MySQL username
+- `DB_PASSWORD`: Your MySQL password
+- `DB_NAME`: Database name (e.g., file_management_db)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Hostinger FTP Configuration
+- `FTP_HOST`: Your Hostinger FTP host
+- `FTP_USER`: Your Hostinger FTP username
+- `FTP_PASSWORD`: Your Hostinger FTP password
+- `FTP_PORT`: FTP port (usually 21)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### JWT Secret
+- `JWT_SECRET`: A secure random string for JWT token signing
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Installation & Setup
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 1. Clone and Install Dependencies
 
-## Learn More
+```bash
+# Install frontend dependencies
+npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Install backend dependencies
+cd backend
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 2. Database Setup
 
-### Code Splitting
+1. Create a MySQL database:
+```sql
+CREATE DATABASE file_management_db;
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+2. Run the database schema:
+```bash
+mysql -u your_username -p file_management_db < backend/database/schema.sql
+```
 
-### Analyzing the Bundle Size
+### 3. Environment Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. Copy the example environment file:
+```bash
+cp backend/config.example.env backend/.env
+```
 
-### Making a Progressive Web App
+2. Update `backend/.env` with your actual configuration:
+```env
+# Database Configuration
+DB_HOST=localhost
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
+DB_NAME=file_management_db
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+# JWT Secret
+JWT_SECRET=your_secure_jwt_secret_here
 
-### Advanced Configuration
+# Server Configuration
+PORT=5000
+NODE_ENV=development
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# Hostinger FTP Configuration
+FTP_HOST=your_hostinger_ftp_host
+FTP_USER=your_hostinger_ftp_user
+FTP_PASSWORD=your_hostinger_ftp_password
+FTP_PORT=21
 
-### Deployment
+# File Upload Configuration
+MAX_FILE_SIZE=10485760
+UPLOAD_PATH=./uploads
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### 4. Run the Application
 
-### `npm run build` fails to minify
+#### Start the Backend Server
+```bash
+cd backend
+npm run dev
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+#### Start the Frontend (in a new terminal)
+```bash
+npm start
+```
+
+The application will be available at:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+
+## Default Login Credentials
+
+- **Username**: admin
+- **Password**: admin123
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/login` - User login
+- `POST /api/auth/register` - Create new user (admin only)
+- `GET /api/auth/profile` - Get current user profile
+- `GET /api/auth/users` - Get all users (admin only)
+
+### File Management
+- `POST /api/files/upload` - Upload file
+- `GET /api/files/my-files` - Get user's files
+- `GET /api/files/all-files` - Get all files (admin only)
+- `GET /api/files/user-files/:userId` - Get files by user (admin only)
+- `DELETE /api/files/delete/:fileId` - Delete file (admin only)
+
+### Folder Management
+- `POST /api/files/create-folder` - Create folder
+- `GET /api/files/my-folders` - Get user's folders
+- `GET /api/files/all-folders` - Get all folders (admin only)
+
+### FTP Management
+- `GET /api/files/ftp-files` - List FTP files (admin only)
+
+## Project Structure
+
+```
+file-managment/
+├── backend/
+│   ├── config/
+│   │   ├── database.js
+│   │   └── ftp.js
+│   ├── database/
+│   │   └── schema.sql
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── upload.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   └── files.js
+│   ├── config.example.env
+│   ├── package.json
+│   └── server.js
+├── src/
+│   ├── components/
+│   │   ├── Dashboard.js
+│   │   ├── FileList.js
+│   │   ├── FileUpload.js
+│   │   ├── Login.js
+│   │   └── UserManagement.js
+│   ├── context/
+│   │   └── AuthContext.js
+│   ├── services/
+│   │   └── api.js
+│   ├── App.js
+│   ├── index.js
+│   └── index.css
+├── package.json
+├── tailwind.config.js
+└── README.md
+```
+
+## Security Features
+
+- JWT-based authentication
+- Password hashing with bcrypt
+- Role-based access control
+- Rate limiting
+- Input validation
+- CORS protection
+- Helmet security headers
+
+## File Storage
+
+Files are stored in two locations:
+1. **Temporary local storage** during upload process
+2. **Hostinger FTP** for permanent storage
+
+The system automatically:
+- Creates user-specific folders on FTP
+- Manages file metadata in MySQL database
+- Cleans up temporary files after FTP upload
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Database Connection Error**
+   - Verify MySQL is running
+   - Check database credentials in `.env`
+   - Ensure database exists
+
+2. **FTP Connection Error**
+   - Verify Hostinger FTP credentials
+   - Check FTP host and port
+   - Ensure FTP account is active
+
+3. **File Upload Issues**
+   - Check file size limits
+   - Verify upload directory permissions
+   - Check FTP storage space
+
+### Logs
+
+Backend logs are displayed in the console. Check for error messages and stack traces.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
